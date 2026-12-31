@@ -1,0 +1,96 @@
+name: Bug Report
+description: Report a bug with crisp repro steps, screenshots, and environment details so it can be diagnosed fast.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please fill in the fields below so maintainers and automated diagnostic agents can reproduce and fix it in one pass. **Do not upload private or sensitive files.**
+
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product / Surface
+      options:
+        - ReallyFastPDF
+        - Really Fast Layout (Studio App)
+        - Really Fast Layout (CLI / MCP / Export)
+        - reallyfastsoftware.com
+        - Craft Design System (reallyfast-design)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Version, Build & OS
+      description: App version/build (see About / Info.plist), OS version, and hardware (e.g. Apple Silicon M3, macOS 15.3).
+      placeholder: "Really Fast Layout 1.0.0-beta.3 (Build 3) · macOS 15.3 · Apple M3"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Impact / Severity
+      options:
+        - "Blocker — Crash, data loss, or unusable workflow"
+        - "Major — Wrong output, broken feature, or severe visual bug"
+        - "Minor — Polish, small UI glitch, or annoyance"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description (Actual vs. Expected)
+      description: Clearly describe what happened and what you expected to happen instead.
+      placeholder: |
+        **What happened:** ...
+        **What I expected:** ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Exact Steps to Reproduce
+      description: Numbered steps from a clean launch (or minimal sample book / CLI command).
+      placeholder: |
+        1. Open the bundled Sample Book (or run `rfl ...`)
+        2. Click / press ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots, Recordings & Logs
+      description: Drag and drop screenshots or short screen recordings here. Paste any exact error messages, preflight faults, or CLI output inside code fences.
+      placeholder: |
+        (Drag and drop screenshots or paste terminal/error output here)
+    validations:
+      required: false
+
+  - type: textarea
+    id: agent_prompt
+    attributes:
+      label: Recommended Diagnostic / Fix Prompt (Optional)
+      description: Optional — if you already know the suspected area, acceptance check, or exact prompt a diagnostic/coding bot should run, write it here.
+      placeholder: |
+        Reproduce on SampleBook with `...`, verify root cause in `<file/area>`, fix the bug class, and add an end-to-end regression test asserting `...`.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-Submission Checks
+      options:
+        - label: I tested on the latest available release/beta.
+          required: false
+        - label: I removed any private/confidential files, paths, or credentials from attachments.
+          required: true

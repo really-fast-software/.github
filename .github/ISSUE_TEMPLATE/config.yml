@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Really Fast Software Website
+    url: https://reallyfastsoftware.com/
+    about: Download ReallyFastPDF and Really Fast Layout
+  - name: How It Works (Technical Docs)
+    url: https://reallyfastsoftware.com/how-it-works/
+    about: Architecture, CLI/MCP specs, and llms.txt documentation

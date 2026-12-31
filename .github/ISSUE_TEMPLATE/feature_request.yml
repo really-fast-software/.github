@@ -1,0 +1,58 @@
+name: Feature or UX Request
+description: Suggest a capability, workflow improvement, or UI polish with clear user benefit and acceptance criteria.
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us what workflow feels slow, missing, or clunky — benefits first! Note: we welcome Issues and do not accept external PRs.
+
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product / Surface
+      options:
+        - ReallyFastPDF
+        - Really Fast Layout (Studio App)
+        - Really Fast Layout (CLI / MCP / Export)
+        - reallyfastsoftware.com
+        - Craft Design System (reallyfast-design)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: User Problem & Desired Benefit
+      description: What are you trying to accomplish today, and why is it painful or impossible?
+      placeholder: "When I'm laying out a 200-page book, I want to ... so that ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed UX / Behavior & Edge Cases
+      description: Describe how it should feel to use (shortcuts, visual cues, CLI flags, edge cases).
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots, Mockups, or Reference Examples
+      description: Drag and drop sketches, annotated screenshots, or links to reference workflows.
+    validations:
+      required: false
+
+  - type: textarea
+    id: agent_prompt
+    attributes:
+      label: Recommended Implementation Prompt / Acceptance Criteria (Optional)
+      description: Optional — describe what "done" looks like and how a bot/maintainer should verify it end-to-end.
+      placeholder: |
+        Implement ..., verify visually in Dark & Light modes, and add a regression test covering ...
+    validations:
+      required: false
